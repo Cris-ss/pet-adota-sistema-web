@@ -1,0 +1,18 @@
+# Arquivos gerados pelo Build
+/target/
+!/target/maven-archiver/pom.properties
+
+# Logs
+*.log
+
+# Arquivos de IDEs
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.iws
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db

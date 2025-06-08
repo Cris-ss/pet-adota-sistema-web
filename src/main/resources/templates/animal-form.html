@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle} ?: 'Formulário do Animal'"></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { width: 50%; margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input[type='text'],
+        .form-group input[type='number'],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .btn { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; text-decoration: none; display: inline-block; }
+        .error-message { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${pageTitle} ?: 'Formulário do Animal'">Formulário do Animal</h1>
+
+        <form th:action="@{/web/animais/salvar}" th:object="${animal}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" th:field="*{nome}" />
+                <span th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo (Cachorro, Gato, etc.):</label>
+                <input type="text" id="tipo" th:field="*{tipo}" />
+                <span th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade" th:field="*{idade}" />
+                <span th:if="${#fields.hasErrors('idade')}" th:errors="*{idade}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="raca">Raça:</label>
+                <input type="text" id="raca" th:field="*{raca}" />
+                <span th:if="${#fields.hasErrors('raca')}" th:errors="*{raca}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="statusAdocao">Status de Adoção:</label>
+                <select id="statusAdocao" th:field="*{statusAdocao}">
+                    <option value="Disponível">Disponível</option>
+                    <option value="Em processo de adoção">Em processo de adoção</option>
+                    <option value="Adotado">Adotado</option>
+                </select>
+                <span th:if="${#fields.hasErrors('statusAdocao')}" th:errors="*{statusAdocao}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="imagemUrl">URL da Imagem:</label>
+                <input type="text" id="imagemUrl" th:field="*{imagemUrl}" />
+                <span th:if="${#fields.hasErrors('imagemUrl')}" th:errors="*{imagemUrl}" class="error-message"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição:</label>
+                <textarea id="descricao" th:field="*{descricao}"></textarea>
+                <span th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}" class="error-message"></span>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a th:href="@{/web/animais/home}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
