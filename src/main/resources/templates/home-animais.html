@@ -120,8 +120,8 @@
             <div class="animal-card">
                 <div class="animal-image-container">
                     <a th:href="@{/web/animais/detalhes/{id}(id=${animal.id})}">
-                        <img th:src="${animal.imagemUrl ?: '/images/placeholder.png'}" alt="Imagem do animal"
-                             onerror="this.onerror=null; this.src='/images/placeholder.png';" />
+                        <img th:src="${animal.imagemUrl ?: '/images/placeholder.jpg'}" alt="Imagem do animal"
+                             onerror="this.onerror=null; this.src='/images/placeholder.jpg';" />
                     </a>
                     <div class="info">
                         <h3 th:text="${animal.nome}">Nome do Animal</h3>
