@@ -1,2 +1,5 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Os templates Thymeleaf nao contam como linguagem do projeto no GitHub
+src/main/resources/templates/** linguist-vendored

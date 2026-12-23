@@ -1,5 +1,7 @@
 # PetAdota — Sistema Web de Adoção de Animais
 
+[![CI](https://github.com/Cris-ss/pet-adota-sistema-web/actions/workflows/ci.yml/badge.svg)](https://github.com/Cris-ss/pet-adota-sistema-web/actions/workflows/ci.yml)
+
 Aplicação web em **Java 17 + Spring Boot** para cadastro e gestão de animais disponíveis para adoção.
 O sistema expõe tanto uma **API REST** quanto uma **interface web** (renderizada com Thymeleaf) para
 realizar o CRUD completo de animais, com validação de dados e tratamento centralizado de erros.
@@ -20,7 +22,7 @@ realizar o CRUD completo de animais, com validação de dados e tratamento centr
 - [Tratamento de erros](#tratamento-de-erros)
 - [Como rodar localmente (com H2)](#como-rodar-localmente-com-h2)
 - [Banco de dados H2](#banco-de-dados-h2)
-- [Status de compilação](#status-de-compilação)
+- [Testes](#testes)
 - [Observações e limitações conhecidas](#observações-e-limitações-conhecidas)
 
 ---
@@ -95,7 +97,9 @@ src/main/resources/
     └── animal-form.html                  # Formulário de cadastro/edição
 
 src/test/java/com/sistematiza/pet_sistematiza/
-└── PetSistematizaApplicationTests.java   # Teste de carga do contexto Spring
+├── PetSistematizaApplicationTests.java   # Teste de carga do contexto Spring
+└── controller/
+    └── AnimalControllerTests.java        # Testes da API REST
 ```
 
 **Responsabilidades:**
@@ -292,21 +296,18 @@ Configuração em `src/main/resources/application.properties`:
 
 ---
 
-## Status de compilação
+## Testes
 
-Verificado localmente com o Maven Wrapper (`mvnw`):
-
-```
-[INFO] Compiling 9 source files with javac [debug parameters release 17] to target\classes
-[INFO] BUILD SUCCESS
-
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
+```bash
+./mvnw verify        # Linux/macOS
+mvnw.cmd verify      # Windows
 ```
 
-- ✅ **`mvnw clean compile`** — compila sem erros (9 arquivos-fonte, target Java 17).
-- ✅ **`mvnw test`** — o teste `PetSistematizaApplicationTests.contextLoads` passa
-  (o contexto Spring sobe corretamente com o H2 em memória).
+- **`AnimalControllerTests`**: percorre a API REST com MockMvc e H2 (cadastro, validação, busca, atualização,
+  exclusão e `404` para animal inexistente).
+- **`PetSistematizaApplicationTests`**: confirma que o contexto Spring sobe.
+
+Os testes rodam no GitHub Actions a cada push na `main` e em cada pull request.
 
 ---
 
